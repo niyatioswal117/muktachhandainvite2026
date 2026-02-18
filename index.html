@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muktachhanda alumini invitation</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#e8e1d5,#d6cbb8,#e8e1d5);
+    font-family:Georgia, serif;
+    overflow:hidden;
+}
+
+.wrapper{
+    width:min(90vw, 500px);
+    aspect-ratio:5/7;
+    position:relative;
+    perspective:1600px;
+}
+
+.base{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(145deg,#f1e8da,#e0d4c2);
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.4);
+    z-index:1;
+}
+
+.base::after{
+    content:"";
+    position:absolute;
+    inset:16px;
+    border:3px solid #c6a64b;
+    border-radius:15px;
+}
+
+.left-door, .right-door{
+    position:absolute;
+    width:50%;
+    height:100%;
+    top:0;
+    background:linear-gradient(145deg,#f0e2c5,#d4b56a);
+    transition:transform 1s ease;
+    z-index:3;
+}
+
+.left-door{
+    left:0;
+    transform-origin:left;
+    border-radius:20px 0 0 20px;
+}
+
+.right-door{
+    right:0;
+    transform-origin:right;
+    border-radius:0 20px 20px 0;
+}
+
+.invitation{
+    position:absolute;
+    width:92%;
+    height:92%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0.4);
+    background:#ffffff;
+    border-radius:20px;
+    border:6px solid #c6a64b;
+    transition:transform 1s ease;
+    z-index:2;
+    padding:8%;
+    box-sizing:border-box;
+    text-align:center;
+    overflow:auto;
+}
+
+.invitation p{
+    color:#6b5b2e;
+    font-size:clamp(12px, 1.2vw, 16px);
+}
+
+/* SEAL */
+.seal{
+    position:absolute;
+    width:42%;
+    aspect-ratio:1;
+    border-radius:50%;
+    top:53%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    cursor:pointer;
+    z-index:4;
+
+    color:#6b5b2e;
+    font-weight:bold;
+    letter-spacing:1px;
+
+    background:linear-gradient(
+        120deg,
+        #b8860b 0%,
+        #ffd700 30%,
+        #fff2a6 50%,
+        #ffd700 70%,
+        #b8860b 100%
+    );
+    background-size:200% 200%;
+    animation:shimmer 3s linear infinite;
+}
+
+.seal p{
+    margin:0;
+    line-height:1.1;
+}
+
+.seal p:first-child{
+    font-size:clamp(12px, 2vw, 20px);
+}
+
+.seal p:last-child{
+    font-size:clamp(10px, 1.4vw, 14px);
+    margin-top:4px;
+}
+
+@keyframes shimmer{
+    0%{ background-position:0% 50%; }
+    100%{ background-position:200% 50%; }
+}
+
+/* OPEN STATE */
+.wrapper.open .left-door{
+    transform:rotateY(-170deg);
+}
+
+.wrapper.open .right-door{
+    transform:rotateY(170deg);
+}
+
+.wrapper.open .invitation{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.wrapper.open .seal{
+    opacity:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper" id="env">
+
+    <div class="base"></div>
+
+    <div class="invitation" onclick="closeEnvelope(event)">
+        <p>काही जागा आयुष्यभर पुरतील अशा आठवणींची शिदोरी देऊन जातात…</p>
+
+        <p>काळ कितीही पुढे गेला तरी मनात त्या आठवणींचा सुगंध तसाच दरवळत राहतो...
+        मैत्री, गप्पा, स्वप्नं आणि त्या तरुण वयाची धडधड सगळं काही पुन्हा एकदा अनुभवायला,
+        याच आठवणींमध्ये पुन्हा रमायला, आणि नव्या आठवणी घडवायला… पुन्हा भेटूयात!</p>
+
+        <p><b>मुक्तछंद २०२६ – Alumni Meet</b></p>
+
+        <p>…आणि या आठवणींच्या प्रवासाला सुरेल साथ देणार,
+        “Tale Of Melodies”</p>
+
+        <p>७० च्या दशकापासून ते आजपर्यंतची सदाबहार गाणी !</p>
+
+        <p>तुमच्या येण्याची आतुरतेने वाट पाहतोय!</p>
+
+        <p>सप्रेम,<br>Team मुक्तछंद</p>
+
+        <p><i>
+        २७ फेब्रुवारी, सायं. ५.०० ते रात्री ९.००<br>
+        Tale Of Melodies - वेळ: सायं. ६.३० ते रात्री ८.३०<br>
+        ठिकाण - Fergusson College Campus
+        </i></p>
+    </div>
+
+    <div class="left-door"></div>
+    <div class="right-door"></div>
+
+    <div class="seal" onclick="openEnvelope(event)">
+        <p>MUKTACHHANDA</p>
+        <p>2026</p>
+    </div>
+
+</div>
+
+<!-- 🔥 LOOP ENABLED -->
+<audio id="music" preload="auto" loop>
+    <source src="muktachhanda official tune.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+
+let envelope = document.getElementById("env");
+let music = document.getElementById("music");
+
+function openEnvelope(e){
+    e.stopPropagation();
+    envelope.classList.add("open");
+
+    music.currentTime = 0;
+    music.play();
+}
+
+function closeEnvelope(e){
+    e.stopPropagation();
+    envelope.classList.remove("open");
+
+    music.pause();
+    music.currentTime = 0;
+}
+
+</script>
+
+</body>
+</html>
